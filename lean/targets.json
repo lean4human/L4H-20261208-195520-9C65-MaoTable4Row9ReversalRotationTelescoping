@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-195520-9C65-MaoTable4Row9ReversalRotationTelescoping",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write every cycle of $\\pi$ with its largest label first and order the cycles by increasing largest label. Erasing the parentheses gives the Foata bijection $F$. Its inverse splits a one-line word just before each left-to-right maximum. Include fixed points as singleton cycles.\n\nIn one-line notation, let $R$ reverse the positions and let $C$ replace each value $i$ with $N+1-i$. Write $Q^2=C\\circ R$ for rotation and set $T=Q^2\\circ F^{-1}\\circ R\\circ F$.\n\nWrite $A(\\pi)=[\\pi(1)=1]$, $B(\\pi)=[\\pi(N)=N]$ and $E(\\pi)=[\\pi\\text{ has exactly one cycle}]$, where each bracket equals $1$ if its condition holds and $0$ otherwise. Set $f(\\pi)=A(\\pi)+E(\\pi)$. For every positive integer $N$ and every $\\pi\\in S_N$, does the pointwise identity\n$$\nA(\\pi)-B(\\pi)=f(\\pi)-f(T(\\pi))\n$$\nhold?",
+          "title": "Mao’s Foatic Homomesy, Table 4 row 9, on the reversal–rotation telescoping identity",
+          "value": "Summing the displayed differences on any orbit of the reversal–rotation action cancels the terms involving the prescribed function. Thus each orbit has equal average fixed-point indicators at the first and last positions."
+        },
+        "zh": {
+          "statement": "将 $\\pi$ 的每个环从其中的最大标号写起，并按各环最大标号递增排列。去掉括号得到 Foata 双射 $F$。其逆映射在单行字的每个从左到右极大元之前切分。不动点计作单元素环。\n\n在单行记法中，令 $R$ 反转位置，令 $C$ 将每个值 $i$ 替换为 $N+1-i$。记旋转为 $Q^2=C\\circ R$，并令 $T=Q^2\\circ F^{-1}\\circ R\\circ F$。\n\n记 $A(\\pi)=[\\pi(1)=1]$、$B(\\pi)=[\\pi(N)=N]$，令 $E(\\pi)$ 为 $\\pi$ 恰有一个环的指示函数。所有指示函数在条件成立时取 $1$，否则取 $0$。令 $f(\\pi)=A(\\pi)+E(\\pi)$。对每个正整数 $N$ 及每个 $\\pi\\in S_N$，逐点恒等式\n$$\nA(\\pi)-B(\\pi)=f(\\pi)-f(T(\\pi))\n$$\n是否成立？",
+          "title": "Mao《Foatic Homomesy》表 4 第 9 行的反转–旋转伸缩恒等式猜想",
+          "value": "在反转–旋转作用的任一轨道上求和，给定函数的各项首尾相消。因此，在每条轨道上，第一个位置和最后一个位置的不动点指示量的平均值相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Mao"
+        ],
+        "locator": "Section 7, Table 4, row 9 and caption, printed and PDF p. 36. The conjectures are introduced on p. 35.",
+        "path": "README.md",
+        "prior_credit": "Peter Mao proposes the specified function in Table 4, row 9 of v1 and reports exact checks at N = 4, 5, 6, 7. La Croix and Roby's Conjecture 18 concerns the orbit average of the total number of fixed points for the same action and is proved in Mao's Theorem 3.1(3). The TrureTuring formalization at commit 0f32282effa807a75103fd2a4049cebab2bf2f71 proves the row 9 pointwise identity at all positive sizes in D5.S3.Combinatorics.FundamentalBijection.MaoFoaticTableFour.table4_row9.",
+        "revision": "4fbdd076b8a2881daa3fb82a4807a2c8dfc1b45a",
+        "sha256": "79c6aa5abe03da313073f8b8ca46450e730de06aeab199979abdb430364a3898"
+      },
+      "state": "preparing",
+      "target_digest": "b4b435cbd8a70aa36edd8c7ba8d2776a0db87e39cc3c732a5e9cda4507c1f3f0"
+    }
+  }
 }
