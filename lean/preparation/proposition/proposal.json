@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $N$ and every $\\pi\\in S_N$",
+      "id": "positive-size",
+      "lean_fragment": "∀ (n : ℕ) (p u : Perm (Fin (n + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write every cycle of $\\pi$ with its largest label first and order the cycles by increasing largest label.",
+      "id": "canonical-foata-word",
+      "lean_fragment": "((Finset.univ.filter (L4HMaoIsCycleMax p)).sort (· ≤ ·)).flatMap (L4HMaoCycleWord p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $Q^2=C\\circ R$ for rotation and set $T=Q^2\\circ F^{-1}\\circ R\\circ F$.",
+      "id": "ordered-action",
+      "lean_fragment": "L4HMaoFoataWord u = (L4HMaoFoataWord p).reverse →\n    let t := L4HMaoRotation u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$E(\\pi)=[\\pi\\text{ has exactly one cycle}]$",
+      "id": "cycle-indicator",
+      "lean_fragment": "if Fintype.card (Quotient (SameCycle.setoid p)) = 1 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(\\pi)-B(\\pi)=f(\\pi)-f(T(\\pi))",
+      "id": "signed-pointwise-identity",
+      "lean_fragment": "L4HMaoFix p 0 - L4HMaoFix p (Fin.last n) =\n      (L4HMaoFix p 0 + L4HMaoOneCycle p) - (L4HMaoFix t 0 + L4HMaoOneCycle t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4fbdd076b8a2881daa3fb82a4807a2c8dfc1b45a",
+  "reading": {
+    "en": {
+      "contribution": "Table 4 row 9 specifies the telescoping function f(π) = [π(1)=1] + [π has exactly one cycle] for the difference of endpoint indicators. The proposition asks for the identity at every positive size.",
+      "credit": "Peter Mao proposed the identity in Foatic Homomesy, arXiv:2610.40882v1, §7, Table 4 row 9, p. 36. The caption reports exact checks at sizes 4 through 7. TrureTuring's table4_row9 at commit 0f32282effa807a75103fd2a4049cebab2bf2f71 supplies the full Lean proof.",
+      "motivation": "The Foatic reversal–rotation action mixes reversal of the canonical cycle word with reverse complementation of the decoded permutation. A pointwise telescoping identity explains why its orbits balance the fixed-point indicators at the two ends.",
+      "statement": "Write every cycle of $\\pi$ with its largest label first and order the cycles by increasing largest label. Erasing the parentheses gives the Foata bijection $F$. Its inverse splits a one-line word just before each left-to-right maximum. Include fixed points as singleton cycles.\n\nIn one-line notation, let $R$ reverse the positions and let $C$ replace each value $i$ with $N+1-i$. Write $Q^2=C\\circ R$ for rotation and set $T=Q^2\\circ F^{-1}\\circ R\\circ F$.\n\nWrite $A(\\pi)=[\\pi(1)=1]$, $B(\\pi)=[\\pi(N)=N]$ and $E(\\pi)=[\\pi\\text{ has exactly one cycle}]$, where each bracket equals $1$ if its condition holds and $0$ otherwise. Set $f(\\pi)=A(\\pi)+E(\\pi)$. For every positive integer $N$ and every $\\pi\\in S_N$, does the pointwise identity\n$$\nA(\\pi)-B(\\pi)=f(\\pi)-f(T(\\pi))\n$$\nhold?",
+      "title": "Mao’s Foatic Homomesy, Table 4 row 9, on the reversal–rotation telescoping identity"
+    },
+    "zh": {
+      "contribution": "表 4 第 9 行给出伸缩函数 f(π) = [π(1)=1] + [π 恰有一个环]，并询问端点不动点指示量之差能否在每个正尺寸上写为该函数的逐点差。",
+      "credit": "Peter Mao 在《Foatic Homomesy》arXiv:2610.40882v1 第 7 节第 36 页表 4 第 9 行提出恒等式。表注报告了尺寸 4 至 7 的精确计算。TrureTuring 在固定提交 0f32282effa807a75103fd2a4049cebab2bf2f71 的 table4_row9 给出了完整 Lean 证明。",
+      "motivation": "Foatic 反转–旋转作用先反转规范环分解得到的字，再对解码后的置换作反转补值。逐点伸缩恒等式解释了为何每条轨道的两个端点具有相同的不动点指示量平均值。",
+      "statement": "将 $\\pi$ 的每个环从其中的最大标号写起，并按各环最大标号递增排列。去掉括号得到 Foata 双射 $F$。其逆映射在单行字的每个从左到右极大元之前切分。不动点计作单元素环。\n\n在单行记法中，令 $R$ 反转位置，令 $C$ 将每个值 $i$ 替换为 $N+1-i$。记旋转为 $Q^2=C\\circ R$，并令 $T=Q^2\\circ F^{-1}\\circ R\\circ F$。\n\n记 $A(\\pi)=[\\pi(1)=1]$、$B(\\pi)=[\\pi(N)=N]$，令 $E(\\pi)$ 为 $\\pi$ 恰有一个环的指示函数。所有指示函数在条件成立时取 $1$，否则取 $0$。令 $f(\\pi)=A(\\pi)+E(\\pi)$。对每个正整数 $N$ 及每个 $\\pi\\in S_N$，逐点恒等式\n$$\nA(\\pi)-B(\\pi)=f(\\pi)-f(T(\\pi))\n$$\n是否成立？",
+      "title": "Mao《Foatic Homomesy》表 4 第 9 行的反转–旋转伸缩恒等式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-195520-9C65-MaoTable4Row9ReversalRotationTelescoping",
+  "review_scope": {
+    "boundary_cases": "N = 1 is included, with one singleton cycle, both endpoints fixed and t = p. N = 0 is outside the conjecture.",
+    "correspondence": {
+      "conclusion": "The exact pointwise signed equation A(π)−B(π)=f(π)−f(T(π)) for the given function f.",
+      "correspondence": "The integer indicators and rotate-after-decode order agree with the manuscript. Every reversed canonical word has a unique Foata preimage, so the Lean premise represents the inner action for each permutation.",
+      "definitions": "Definitions 2.4 and 2.7–2.11 determine canonical cycles, cycle count, fixed-point indicators, the Foata bijection and the action order.",
+      "hypotheses": "Every positive size N and every π ∈ S_N. In Lean N = n+1 and u is selected by the reversed canonical word condition.",
+      "reviewer": "site-review-e8NQQgC0tAuPYRKtz9_He-9gyk81NRv5K-9JPLjHoP0",
+      "scope": "The complete Table 4 row 9 identity. La Croix–Roby Conjecture 18 concerns the orbit average of the total number of fixed points for the same action and Mao proves it in Theorem 3.1(3). Other rows specify their own actions or functions.",
+      "source_statement": "Mao §7, Table 4 row 9 and caption, with Lemma 4.1 equation (1). The statistic is fix₁−fixₙ, the action is R–Q², the proposed function is fix₁+[cyc=1], and the constant is zero."
+    },
+    "dependencies": "The frozen target uses Mathlib for finite permutations, cycle lists, quotient cardinality, sorting and reversal. The separate proof imports the pinned upstream Foata and Table 4 declarations.",
+    "domains": "Permutations on {1,…,N} correspond to Equiv.Perm (Fin (n+1)) by subtracting one from the labels. Indicators and differences take values in ℤ.",
+    "nonvacuity": "At every positive size there are permutations, and the Foata bijection provides a unique decoded u for each reversed word.",
+    "preparer": "site-publication-4fbdd076b8a2881daa3fb82a4807a2c8dfc1b45a",
+    "reviewer": "site-review-e8NQQgC0tAuPYRKtz9_He-9gyk81NRv5K-9JPLjHoP0",
+    "source_sha256": "79c6aa5abe03da313073f8b8ca46450e730de06aeab199979abdb430364a3898",
+    "target_digest": "b4b435cbd8a70aa36edd8c7ba8d2776a0db87e39cc3c732a5e9cda4507c1f3f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Mao"
+    ],
+    "locator": "Section 7, Table 4, row 9 and caption, printed and PDF p. 36. The conjectures are introduced on p. 35.",
+    "path": "README.md",
+    "prior_credit": "Peter Mao proposes the specified function in Table 4, row 9 of v1 and reports exact checks at N = 4, 5, 6, 7. La Croix and Roby's Conjecture 18 concerns the orbit average of the total number of fixed points for the same action and is proved in Mao's Theorem 3.1(3). The TrureTuring formalization at commit 0f32282effa807a75103fd2a4049cebab2bf2f71 proves the row 9 pointwise identity at all positive sizes in D5.S3.Combinatorics.FundamentalBijection.MaoFoaticTableFour.table4_row9.",
+    "revision": "4fbdd076b8a2881daa3fb82a4807a2c8dfc1b45a",
+    "sha256": "79c6aa5abe03da313073f8b8ca46450e730de06aeab199979abdb430364a3898"
+  },
+  "source_digest": "79c6aa5abe03da313073f8b8ca46450e730de06aeab199979abdb430364a3898",
+  "sources": {
+    "README.md": {
+      "sha256": "79c6aa5abe03da313073f8b8ca46450e730de06aeab199979abdb430364a3898"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Perm.Cycle.Concrete\nimport Mathlib.Data.Finset.Sort\nimport Mathlib.Data.Fin.Rev\n\nopen Equiv Equiv.Perm\n\n/-- A cycle representative is the largest label in its cycle. -/\ndef L4HMaoIsCycleMax {n : ℕ} (p : Perm (Fin (n + 1))) (x : Fin (n + 1)) : Prop :=\n  ∀ y, p.SameCycle x y → y ≤ x\n\ninstance {n : ℕ} (p : Perm (Fin (n + 1))) (x : Fin (n + 1)) :\n    Decidable (L4HMaoIsCycleMax p x) := by\n  unfold L4HMaoIsCycleMax\n  infer_instance\n\n/-- The cycle starting at x, including [x] when x is fixed. -/\ndef L4HMaoCycleWord {n : ℕ} (p : Perm (Fin (n + 1))) (x : Fin (n + 1)) :\n    List (Fin (n + 1)) :=\n  if p x = x then [x] else p.toList x\n\n/-- Flatten the cycles with maxima first, in increasing order of those maxima. -/\ndef L4HMaoFoataWord {n : ℕ} (p : Perm (Fin (n + 1))) : List (Fin (n + 1)) :=\n  ((Finset.univ.filter (L4HMaoIsCycleMax p)).sort (· ≤ ·)).flatMap (L4HMaoCycleWord p)\n\n/-- Reverse positions, then complement the values. -/\ndef L4HMaoRotation {n : ℕ} (p : Perm (Fin (n + 1))) : Perm (Fin (n + 1)) :=\n  (Fin.revPerm.trans p).trans Fin.revPerm\n\n/-- Integer-valued fixed-point indicator. -/\ndef L4HMaoFix {n : ℕ} (p : Perm (Fin (n + 1))) (i : Fin (n + 1)) : ℤ :=\n  if p i = i then 1 else 0\n\n/-- Integer-valued indicator that the full cycle decomposition has one cycle. -/\ndef L4HMaoOneCycle {n : ℕ} (p : Perm (Fin (n + 1))) : ℤ :=\n  letI : DecidableRel (SameCycle.setoid p).r := inferInstanceAs (DecidableRel p.SameCycle)\n  if Fintype.card (Quotient (SameCycle.setoid p)) = 1 then 1 else 0\n\n/-- Mao, Table 4, row 9. The reversed Foata word specifies u = F⁻¹(R(F(p))). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p u : Perm (Fin (n + 1))),\n    L4HMaoFoataWord u = (L4HMaoFoataWord p).reverse →\n    let t := L4HMaoRotation u\n    L4HMaoFix p 0 - L4HMaoFix p (Fin.last n) =\n      (L4HMaoFix p 0 + L4HMaoOneCycle p) - (L4HMaoFix t 0 + L4HMaoOneCycle t)\n",
+    "state": "preparing",
+    "target_digest": "b4b435cbd8a70aa36edd8c7ba8d2776a0db87e39cc3c732a5e9cda4507c1f3f0"
+  },
+  "target_id": "proposition"
+}
