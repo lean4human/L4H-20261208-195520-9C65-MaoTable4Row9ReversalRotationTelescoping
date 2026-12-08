@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean n = 0 corresponds to N = 1, where the unique permutation and its image are the identity.",
+      "clause": "positive-size",
+      "conclusion": "The signed equality is required for each permutation at each positive size.",
+      "definitions": "The paper's labels 1,…,N correspond to the Lean labels i : Fin (n+1) by i ↦ i.val+1.",
+      "dependencies": "Natural numbers, finite labels and Mathlib permutations implement the domain.",
+      "hypotheses": "N is positive. There are no restrictions on p or on orbit length.",
+      "nonvacuity": "The identity permutation exists at every size. Inversion of the Foata bijection supplies a u for each p.",
+      "quantifiers": "Lean quantifies over every n : ℕ and every permutation p on Fin (n+1). It quantifies u of the same type with its word specified in the following premise.",
+      "scope_and_credit": "Mao, arXiv:2610.40882v1, §2 and §7, Table 4 row 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the word is the list [0]. Fixed points at any size enter as singleton cycles.",
+      "clause": "canonical-foata-word",
+      "conclusion": "Sorting the maxima increasingly and flattening the cycle words gives the canonical Foata word.",
+      "definitions": "SameCycle defines the cycle classes. Filter picks exactly their maxima. Each cycle is read in permutation order from its maximum. The fixed-point branch gives the required singleton word.",
+      "dependencies": "Uses SameCycle, concrete cycle lists, list concatenation and finite-set sorting.",
+      "hypotheses": "Every cycle of a finite permutation has a unique greatest label.",
+      "nonvacuity": "Each orbit contributes precisely one representative, so the resulting word contains every label exactly once.",
+      "quantifiers": "The construction applies to every p on the finite labels.",
+      "scope_and_credit": "Mao's Definitions 2.4 and 2.9 specify canonical cycles and the Foata bijection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one both reversals and the complement act trivially.",
+      "clause": "ordered-action",
+      "conclusion": "The value t is Q²(F⁻¹(R(F(p)))), in the order specified by row 9.",
+      "definitions": "List.reverse applies inner position reversal. The outer Lean rotation maps i to (u i.rev).rev, reversing positions and complementing values.",
+      "dependencies": "Mathlib list reversal and Fin.revPerm define the target. The adaptation uses TrureTuring's inverse laws to prove equivalence.",
+      "hypotheses": "The reversed word is a permutation word of the same positive size.",
+      "nonvacuity": "The pinned upstream Lean Foata inverse has both inverse laws. The checked adaptation identifies the word condition with u = foataInverse (reversal (foataForward p)).",
+      "quantifiers": "For each p, the condition selects the unique u decoding the reverse of its Foata word.",
+      "scope_and_credit": "Mao's Definitions 2.9–2.11 give the interpretation of R–Q² in Table 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the only cycle is a singleton and the indicator equals 1.",
+      "clause": "cycle-indicator",
+      "conclusion": "The indicator is 1 precisely for one cycle and is 0 otherwise.",
+      "definitions": "The cardinality of the quotient by SameCycle equals the number of disjoint cycles. The indicator takes values in ℤ.",
+      "dependencies": "Uses Mathlib SameCycle.setoid, finite quotient cardinality and decidability.",
+      "hypotheses": "Singleton classes are included in the quotient.",
+      "nonvacuity": "Every positive-size permutation has at least one class. A single n+1 cycle has indicator 1.",
+      "quantifiers": "For every p, the indicator is computed from all its cycle classes.",
+      "scope_and_credit": "Mao's Definitions 2.7 and 2.8 and the function in Table 4 row 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one A=B=E=1, t=p and both differences are zero.",
+      "clause": "signed-pointwise-identity",
+      "conclusion": "Expanding f yields exactly the equality in the target. Summing on an orbit yields zero average for A−B.",
+      "definitions": "L4HMaoFix at 0 and Fin.last n gives A and B. The two sums on the right are f(p) and f(t), with f=A+E.",
+      "dependencies": "Uses the frozen indicators and ordered action. The separately checked positive proof invokes table4_row9 at the pinned TrureTuring revision.",
+      "hypotheses": "The table assigns mesicity constant 0. All arithmetic is in ℤ, where subtraction is signed.",
+      "nonvacuity": "At larger sizes A and B can differ, for example when the first label is fixed and the last is moved.",
+      "quantifiers": "The equality holds pointwise for every p and its uniquely specified image t.",
+      "scope_and_credit": "Peter Mao proposes this function in §7, Table 4 row 9 and reports exact checks at N = 4, 5, 6, 7. The TrureTuring declaration proves the full pointwise identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a2e40be3820e9db9410646d74e4d12294220b97d65a27e84d1386d105374f26b",
+  "repository": "lean4human/L4H-20261208-195520-9C65-MaoTable4Row9ReversalRotationTelescoping",
+  "reviewer_operation": "site-review-e8NQQgC0tAuPYRKtz9_He-9gyk81NRv5K-9JPLjHoP0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen bilingual statement and the Mathlib proposition account for the size, every permutation, the canonical Foata encoding and inverse, both maps in the specified order, the cycle and endpoint indicators, the proposed function and the zero-constant signed pointwise equation. The first arXiv version records the conjecture and finite checks. The later Lean proof is credited separately.",
+  "source_digest": "79c6aa5abe03da313073f8b8ca46450e730de06aeab199979abdb430364a3898",
+  "target_id": "proposition"
+}

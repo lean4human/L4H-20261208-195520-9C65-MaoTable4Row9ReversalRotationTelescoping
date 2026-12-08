@@ -24,6 +24,30 @@
           "value": "在反转–旋转作用的任一轨道上求和，给定函数的各项首尾相消。因此，在每条轨道上，第一个位置和最后一个位置的不动点指示量的平均值相等。"
         }
       },
+      "review": {
+        "boundary_cases": "N = 1 is included, with one singleton cycle, both endpoints fixed and t = p. N = 0 is outside the conjecture.",
+        "correspondence": {
+          "conclusion": "The exact pointwise signed equation A(π)−B(π)=f(π)−f(T(π)) for the given function f.",
+          "correspondence": "The integer indicators and rotate-after-decode order agree with the manuscript. Every reversed canonical word has a unique Foata preimage, so the Lean premise represents the inner action for each permutation.",
+          "definitions": "Definitions 2.4 and 2.7–2.11 determine canonical cycles, cycle count, fixed-point indicators, the Foata bijection and the action order.",
+          "hypotheses": "Every positive size N and every π ∈ S_N. In Lean N = n+1 and u is selected by the reversed canonical word condition.",
+          "reviewer": "site-review-e8NQQgC0tAuPYRKtz9_He-9gyk81NRv5K-9JPLjHoP0",
+          "scope": "The complete Table 4 row 9 identity. La Croix–Roby Conjecture 18 concerns the orbit average of the total number of fixed points for the same action and Mao proves it in Theorem 3.1(3). Other rows specify their own actions or functions.",
+          "source_statement": "Mao §7, Table 4 row 9 and caption, with Lemma 4.1 equation (1). The statistic is fix₁−fixₙ, the action is R–Q², the proposed function is fix₁+[cyc=1], and the constant is zero."
+        },
+        "dependencies": "The frozen target uses Mathlib for finite permutations, cycle lists, quotient cardinality, sorting and reversal. The separate proof imports the pinned upstream Foata and Table 4 declarations.",
+        "domains": "Permutations on {1,…,N} correspond to Equiv.Perm (Fin (n+1)) by subtracting one from the labels. Indicators and differences take values in ℤ.",
+        "evidence": {
+          "audit_sha256": "69f4da063a6f6aecbcef918cf7090fc7aec08b19a88df6d8b85edcf6ae149d43",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a2e40be3820e9db9410646d74e4d12294220b97d65a27e84d1386d105374f26b"
+        },
+        "nonvacuity": "At every positive size there are permutations, and the Foata bijection provides a unique decoded u for each reversed word.",
+        "preparer": "site-publication-4fbdd076b8a2881daa3fb82a4807a2c8dfc1b45a",
+        "reviewer": "site-review-e8NQQgC0tAuPYRKtz9_He-9gyk81NRv5K-9JPLjHoP0",
+        "source_sha256": "79c6aa5abe03da313073f8b8ca46450e730de06aeab199979abdb430364a3898",
+        "target_digest": "b4b435cbd8a70aa36edd8c7ba8d2776a0db87e39cc3c732a5e9cda4507c1f3f0"
+      },
       "source": {
         "authors": [
           "Peter Mao"
@@ -34,7 +58,7 @@
         "revision": "4fbdd076b8a2881daa3fb82a4807a2c8dfc1b45a",
         "sha256": "79c6aa5abe03da313073f8b8ca46450e730de06aeab199979abdb430364a3898"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b4b435cbd8a70aa36edd8c7ba8d2776a0db87e39cc3c732a5e9cda4507c1f3f0"
     }
   }
